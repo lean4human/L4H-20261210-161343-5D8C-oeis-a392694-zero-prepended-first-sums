@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero positivity forces the multiset of parts to be empty, whose sorted list is empty.",
+      "clause": "partition-domain",
+      "conclusion": "The filter counts partitions themselves, with repeated sizes allowed on the left and each partition counted once.",
+      "definitions": "Nat.Partition n stores a multiset of positive parts of total weight n. Sorting gives the canonical weakly increasing list.",
+      "dependencies": "Mathlib supplies the finite enumeration, partition type, and canonical multiset sorting.",
+      "hypotheses": "Positivity and total weight come from Nat.Partition n. Sorting supplies weak order and retains multiplicities.",
+      "nonvacuity": "Every positive n admits the singleton partition with part n. At zero the partition type contains the empty partition.",
+      "quantifiers": "The filter ranges over every partition of each natural weight n, and both sides use this same n.",
+      "scope_and_credit": "Wiseman defines a reversed integer partition as a finite weakly increasing sequence of positive integers in COMMENTS line 200.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty list there are no positive indices and the partial-sum sequence consists of its initial zero.",
+      "clause": "signed-recurrence",
+      "conclusion": "The natural witness and adjacent equations encode the qualifying signed recurrence. The base zero uniquely determines its values from the part list.",
+      "definitions": "The source signed sum with base zero gives s_j = y_j − s_(j−1). Rearranging gives y_j = s_(j−1) + s_j.",
+      "dependencies": "List.zipWith implements the recurrence through adjacent additions once positivity is known. Displayed subtraction takes place in the integers.",
+      "hypotheses": "Use integers for subtraction and apply the weak order criterion to the resulting values. For qualifying nonempty partitions s_1 = y_1 > 0 gives positivity of all later values.",
+      "nonvacuity": "A singleton gives s_1 = y_1. The source example with parts 1, 2, 2, 3 has signed sequence 0, 1, 1, 1, 2.",
+      "quantifiers": "The signed recurrence ranges over each index j from 1 to the part-list length k and starts at index zero.",
+      "scope_and_credit": "OEIS A392694 COMMENTS lines 204 and 206 state both transforms. The frozen recurrence is the signed transform at base zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s empty the zip combines [0] and [] to give []. A singleton witness gives its sole entry as a part.",
+      "clause": "weak-adjacent-sums",
+      "conclusion": "The zip equality returns the original part list. The signed recurrence from zero recovers the same entries successively.",
+      "definitions": "List.Pairwise with ≤ means weak increase. Zipping 0 :: s with s by addition yields one adjacent sum per entry of s.",
+      "dependencies": "The target uses Mathlib list operations. The pinned Trureturing firstSums uses the same zip on a list and its tail.",
+      "hypotheses": "All entries of s are positive. The single initial zero therefore also satisfies the first weak comparison.",
+      "nonvacuity": "Ties occur in the source example and satisfy weak order. The parts 2 and 3 yield 0, 2, 1 and fail the comparison.",
+      "quantifiers": "For each sorted part list y, qualification asserts existence of a finite positive natural witness list s.",
+      "scope_and_credit": "Qualification uses the weak order in Wiseman’s A392694. The strict comparison in the related A392707 question has a separate coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both counts are one. At positive weights the count still uses the same index on both sides.",
+      "clause": "count-identity",
+      "conclusion": "The asserted equality is with A000009(n) at the same weight. The fixed endpoint has the same filtered count and right-hand cardinality.",
+      "definitions": "The left counts the filtered partition universe. Nat.Partition.distincts n supplies partitions of n without repeated part sizes.",
+      "dependencies": "The target uses the Mathlib partition counts. The fixed Trureturing proof composes its odd-part bridge with Mathlib’s Euler identity.",
+      "hypotheses": "The left filter requires the weakly increasing base-zero partial sums of the sorted positive parts. The weight has no further restriction.",
+      "nonvacuity": "Both sides count finite collections of actual partitions. A positive singleton qualifies and belongs to the distinct-part family.",
+      "quantifiers": "The universal assertion ranges over every n of type ℕ and uses the same n on both sides.",
+      "scope_and_credit": "Wiseman’s COMMENTS conjecture is repeated in CROSSREFS. The fixed Trureturing result supplies the subsequent complete Lean proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the explicit count is one. The initial zero is a recurrence value and does not contribute a part.",
+      "clause": "zero-weight",
+      "conclusion": "The empty partition satisfies the filter and belongs to the distinct-parts family, giving one object on each side.",
+      "definitions": "The only partition of zero has no parts. Its empty witness leaves the prepended zero as the sole input with no adjacent pairs.",
+      "dependencies": "The empty result of the zip and the finite partition type encode this case. OEIS’s example lists code 1 with empty prime-index multiset.",
+      "hypotheses": "Positive parts force emptiness at zero. Pairwise order and positivity hold over the empty witness list.",
+      "nonvacuity": "The empty witness gives actual membership on the left and distinctness holds for the empty multiset on the right.",
+      "quantifiers": "The natural-number quantifier includes zero and fixes the same total weight for the two counts.",
+      "scope_and_credit": "The empty example is at A392694 line 278. The fixed problem archive records the zero-weight qualifying and distinct counts as one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76960e05bc2807d00739f73ef39917637a1b23430ce5340503926aa75e7d1fb6",
+  "repository": "lean4human/L4H-20261210-161343-5D8C-oeis-a392694-zero-prepended-first-sums",
+  "reviewer_operation": "site-review-WatpeJkqURaM86vO-Oc0bl4vLgupvZ8UGV4PV4WXhl0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies positive sorted parts, the signed recurrence, the weak comparison, its adjacent-sum equivalent, the same-index equality and the zero-weight case. The clauses anchor every obligation to the frozen Target.lean. The weak count is posed in OEIS A392694 COMMENTS and repeated in CROSSREFS. The strict conjecture and pairwise-distinct variants refer to other classes. The fixed Trureturing statement covers this complete weak count for all natural weights.",
+  "source_digest": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91",
+  "target_id": "proposition"
+}

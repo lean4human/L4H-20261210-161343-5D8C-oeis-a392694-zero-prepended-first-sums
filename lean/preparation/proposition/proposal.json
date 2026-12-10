@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The parts are positive integers in weakly increasing order with sum $n$.",
+      "id": "partition-domain",
+      "lean_fragment": "    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => a392694Qualifies (p.parts.sort (· ≤ ·)))).card =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $n$, write an integer partition of $n$ in its unique weakly increasing order $(y_1,\\ldots,y_k)$, with all parts positive. Define its alternating partial sums by\n$$\ns_0=0,\\qquad s_j=y_j-s_{j-1}\\quad(1\\le j\\le k).\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "def a392694Qualifies (y : List ℕ) : Prop :=\n  ∃ s : List ℕ, s.Pairwise (· ≤ ·) ∧\n    (∀ x ∈ s, 0 < x) ∧ List.zipWith (· + ·) (0 :: s) s = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, a partition qualifies if it is the list of adjacent sums of $(0,s_1,\\ldots,s_k)$ for a weakly increasing list of positive integers $(s_1,\\ldots,s_k)$.",
+      "id": "weak-adjacent-sums",
+      "lean_fragment": "  ∃ s : List ℕ, s.Pairwise (· ≤ ·) ∧\n    (∀ x ∈ s, 0 < x) ∧ List.zipWith (· + ·) (0 :: s) s = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, for every $n\\ge 0$, the number of these partitions satisfying $0=s_0\\le s_1\\le\\cdots\\le s_k$ equals the number of partitions of $n$ into distinct positive parts, namely OEIS A000009.",
+      "id": "count-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => a392694Qualifies (p.parts.sort (· ≤ ·)))).card =\n      (Nat.Partition.distincts n).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parts are positive integers in weakly increasing order with sum $n$. Alternating partial sums are computed as signed integer sums before applying the monotonicity condition. For $n=0$, the empty partition qualifies and each count is $1$.",
+      "id": "zero-weight",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => a392694Qualifies (p.parts.sort (· ≤ ·)))).card =\n      (Nat.Partition.distincts n).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dfb226b12e58a217d57fd8f4ae4299b05927938b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target sorts each positive-part partition, tests its zero-prepended adjacent-sum representation, and compares the resulting count with the distinct-part count at the same weight.",
+      "credit": "Gus Wiseman posed the conjecture in OEIS A392694. The cited Trureturing theorem proves the identity for every natural number.",
+      "motivation": "The conjecture relates a weak monotonicity condition on signed partial sums of a partition to the classical enumeration of distinct-part partitions.",
+      "statement": "For a nonnegative integer $n$, write an integer partition of $n$ in its unique weakly increasing order $(y_1,\\ldots,y_k)$, with all parts positive. Define its alternating partial sums by\n$$\ns_0=0,\\qquad s_j=y_j-s_{j-1}\\quad(1\\le j\\le k).\n$$\nProve that, for every $n\\ge 0$, the number of these partitions satisfying $0=s_0\\le s_1\\le\\cdots\\le s_k$ equals the number of partitions of $n$ into distinct positive parts, namely OEIS A000009.\n\nEquivalently, a partition qualifies if it is the list of adjacent sums of $(0,s_1,\\ldots,s_k)$ for a weakly increasing list of positive integers $(s_1,\\ldots,s_k)$.",
+      "title": "Wiseman's OEIS A392694 conjecture on partitions with weakly increasing alternating partial sums"
+    },
+    "zh": {
+      "contribution": "Lean 将每个分拆的部分按非递减顺序排列，检验补零后的相邻和表示，再与同一总和的互异部分分拆数比较。",
+      "credit": "Gus Wiseman 在 OEIS A392694 中提出猜想。所引 Trureturing 定理证明了全部自然数上的等式。",
+      "motivation": "这个猜想把整数分拆的带符号交错部分和的弱单调条件与经典的互异部分整数分拆计数联系起来。",
+      "statement": "对任意非负整数 $n$，将 $n$ 的整数分拆按唯一的非递减顺序记为 $(y_1,\\ldots,y_k)$，各部分均为正整数。定义交错部分和\n$$\ns_0=0,\\qquad s_j=y_j-s_{j-1}\\quad(1\\le j\\le k)\n$$\n证明对每个 $n\\ge 0$，满足 $0=s_0\\le s_1\\le\\cdots\\le s_k$ 的此类分拆数，等于将 $n$ 分拆成互不相同的正整数的分拆数，即 OEIS A000009。\n\n等价地，符合条件的分拆是序列 $(0,s_1,\\ldots,s_k)$ 的相邻两项之和构成的列表，其中 $(s_1,\\ldots,s_k)$ 是非递减的正整数列表。",
+      "title": "Wiseman 的 OEIS A392694 交错部分和非递减的整数分拆计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161343-5D8C-oeis-a392694-zero-prepended-first-sums",
+  "review_scope": {
+    "boundary_cases": "At zero the empty partition and empty witness give count one on both sides. The singleton case has one adjacent equation. Weak increase permits repeated partial sums.",
+    "correspondence": {
+      "conclusion": "The count of qualifying partitions of weight n equals the count of partitions into distinct positive parts at that same weight.",
+      "correspondence": "The integer recurrence rearranges to the adjacent-sum equations. For a nonempty qualifying partition, s_1 = y_1 > 0 and weak increase makes all later sums positive. Conversely the natural witness recovers the integer recurrence with initial zero.",
+      "definitions": "List the positive parts of a partition in weakly increasing order. Start the signed recurrence at s_0 = 0 and set s_j = y_j − s_(j−1) for each part.",
+      "hypotheses": "Weight n is a natural number. Membership on the left requires weak increase of the full sequence of partial sums and positivity of the original parts.",
+      "reviewer": "site-review-WatpeJkqURaM86vO-Oc0bl4vLgupvZ8UGV4PV4WXhl0",
+      "scope": "The target covers the full weak A392694 conjecture for every natural n. The strict A392707 conjecture and the pairwise-distinct alternating-sum variants have separate scopes.",
+      "source_statement": "A392694 revision 7 COMMENTS conjectures that A000009 counts reversed partitions whose base-zero signed partial alternating sums are weakly increasing."
+    },
+    "dependencies": "The frozen target uses Mathlib partition, sorting, list and counting operations. The fixed Trureturing proof uses its adjacent-sum definition and odd-part bridge, then the Mathlib Euler identity.",
+    "domains": "Nat.Partition n parametrizes finite multisets of positive natural parts with sum n. Sorting gives their canonical lists. The source uses signed integers in the recurrence.",
+    "nonvacuity": "The singleton partition qualifies at each positive weight and the empty partition qualifies at zero. The partition with parts 2 and 3 fails because its signed sequence is 0, 2, 1.",
+    "preparer": "site-publication-dfb226b12e58a217d57fd8f4ae4299b05927938b",
+    "reviewer": "site-review-WatpeJkqURaM86vO-Oc0bl4vLgupvZ8UGV4PV4WXhl0",
+    "source_sha256": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91",
+    "target_digest": "461ef600f44d40926f019a5941ce50f4ec170a08a1c76815639acbbda484fb2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A392694, revision 7 (25 January 2026), COMMENTS, the paragraph beginning “Conjecture: Reversed integer partitions of this type”. The preceding COMMENTS paragraphs define reversed partitions, first sums and 0-based partial alternating sums.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman posed the counting conjecture in OEIS A392694. Trureturing establishes the full identity in the cited fixed Lean theorem for every natural number, by counting the qualifying partitions via odd-part partitions and applying Euler’s odd/distinct partition identity.",
+    "revision": "dfb226b12e58a217d57fd8f4ae4299b05927938b",
+    "sha256": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91"
+  },
+  "source_digest": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91",
+  "sources": {
+    "README.md": {
+      "sha256": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a392694Qualifies (y : List ℕ) : Prop :=\n  ∃ s : List ℕ, s.Pairwise (· ≤ ·) ∧\n    (∀ x ∈ s, 0 < x) ∧ List.zipWith (· + ·) (0 :: s) s = y\n\nopen scoped Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    ((Finset.univ : Finset (Nat.Partition n)).filter\n      (fun p => a392694Qualifies (p.parts.sort (· ≤ ·)))).card =\n      (Nat.Partition.distincts n).card\n",
+    "state": "preparing",
+    "target_digest": "461ef600f44d40926f019a5941ce50f4ec170a08a1c76815639acbbda484fb2a"
+  },
+  "target_id": "proposition"
+}
