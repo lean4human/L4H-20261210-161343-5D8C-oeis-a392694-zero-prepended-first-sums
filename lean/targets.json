@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161343-5D8C-oeis-a392694-zero-prepended-first-sums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, write an integer partition of $n$ in its unique weakly increasing order $(y_1,\\ldots,y_k)$, with all parts positive. Define its alternating partial sums by\n$$\ns_0=0,\\qquad s_j=y_j-s_{j-1}\\quad(1\\le j\\le k).\n$$\nProve that, for every $n\\ge 0$, the number of these partitions satisfying $0=s_0\\le s_1\\le\\cdots\\le s_k$ equals the number of partitions of $n$ into distinct positive parts, namely OEIS A000009.\n\nEquivalently, a partition qualifies if it is the list of adjacent sums of $(0,s_1,\\ldots,s_k)$ for a weakly increasing list of positive integers $(s_1,\\ldots,s_k)$.",
+          "title": "Wiseman's OEIS A392694 conjecture on partitions with weakly increasing alternating partial sums",
+          "value": "The conjecture relates a monotonicity constraint on signed partial sums of ordered integer partitions to the classical enumeration of distinct-part partitions."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $n$，将 $n$ 的整数分拆按唯一的非递减顺序记为 $(y_1,\\ldots,y_k)$，各部分均为正整数。定义交错部分和\n$$\ns_0=0,\\qquad s_j=y_j-s_{j-1}\\quad(1\\le j\\le k)\n$$\n证明对每个 $n\\ge 0$，满足 $0=s_0\\le s_1\\le\\cdots\\le s_k$ 的此类分拆数，等于将 $n$ 分拆成互不相同的正整数的分拆数，即 OEIS A000009。\n\n等价地，符合条件的分拆是序列 $(0,s_1,\\ldots,s_k)$ 的相邻两项之和构成的列表，其中 $(s_1,\\ldots,s_k)$ 是非递减的正整数列表。",
+          "title": "Wiseman 的 OEIS A392694 交错部分和非递减的整数分拆计数猜想",
+          "value": "该猜想把有序整数分拆的带符号部分和的单调约束与经典的互异部分分拆计数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A392694, revision 7 (25 January 2026), COMMENTS, the paragraph beginning “Conjecture: Reversed integer partitions of this type”. The preceding COMMENTS paragraphs define reversed partitions, first sums and 0-based partial alternating sums.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman posed the counting conjecture in OEIS A392694. Trureturing establishes the full identity in the cited fixed Lean theorem for every natural number, by counting the qualifying partitions via odd-part partitions and applying Euler’s odd/distinct partition identity.",
+        "revision": "dfb226b12e58a217d57fd8f4ae4299b05927938b",
+        "sha256": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91"
+      },
+      "state": "preparing",
+      "target_digest": "461ef600f44d40926f019a5941ce50f4ec170a08a1c76815639acbbda484fb2a"
+    }
+  }
 }
