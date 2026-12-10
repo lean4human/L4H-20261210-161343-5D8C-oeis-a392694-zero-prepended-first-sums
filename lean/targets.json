@@ -24,6 +24,30 @@
           "value": "该猜想把有序整数分拆的带符号部分和的单调约束与经典的互异部分分拆计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the empty partition and empty witness give count one on both sides. The singleton case has one adjacent equation. Weak increase permits repeated partial sums.",
+        "correspondence": {
+          "conclusion": "The count of qualifying partitions of weight n equals the count of partitions into distinct positive parts at that same weight.",
+          "correspondence": "The integer recurrence rearranges to the adjacent-sum equations. For a nonempty qualifying partition, s_1 = y_1 > 0 and weak increase makes all later sums positive. Conversely the natural witness recovers the integer recurrence with initial zero.",
+          "definitions": "List the positive parts of a partition in weakly increasing order. Start the signed recurrence at s_0 = 0 and set s_j = y_j − s_(j−1) for each part.",
+          "hypotheses": "Weight n is a natural number. Membership on the left requires weak increase of the full sequence of partial sums and positivity of the original parts.",
+          "reviewer": "site-review-WatpeJkqURaM86vO-Oc0bl4vLgupvZ8UGV4PV4WXhl0",
+          "scope": "The target covers the full weak A392694 conjecture for every natural n. The strict A392707 conjecture and the pairwise-distinct alternating-sum variants have separate scopes.",
+          "source_statement": "A392694 revision 7 COMMENTS conjectures that A000009 counts reversed partitions whose base-zero signed partial alternating sums are weakly increasing."
+        },
+        "dependencies": "The frozen target uses Mathlib partition, sorting, list and counting operations. The fixed Trureturing proof uses its adjacent-sum definition and odd-part bridge, then the Mathlib Euler identity.",
+        "domains": "Nat.Partition n parametrizes finite multisets of positive natural parts with sum n. Sorting gives their canonical lists. The source uses signed integers in the recurrence.",
+        "evidence": {
+          "audit_sha256": "d3b59a73902fee2c3395621ac649afe12efc4a75e4ff4f79709a1aab628a4e82",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76960e05bc2807d00739f73ef39917637a1b23430ce5340503926aa75e7d1fb6"
+        },
+        "nonvacuity": "The singleton partition qualifies at each positive weight and the empty partition qualifies at zero. The partition with parts 2 and 3 fails because its signed sequence is 0, 2, 1.",
+        "preparer": "site-publication-dfb226b12e58a217d57fd8f4ae4299b05927938b",
+        "reviewer": "site-review-WatpeJkqURaM86vO-Oc0bl4vLgupvZ8UGV4PV4WXhl0",
+        "source_sha256": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91",
+        "target_digest": "461ef600f44d40926f019a5941ce50f4ec170a08a1c76815639acbbda484fb2a"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "dfb226b12e58a217d57fd8f4ae4299b05927938b",
         "sha256": "aa5552e2300e4fab1ba9caa58d202c3ed4366f85e11469d748596cb71098ac91"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "461ef600f44d40926f019a5941ce50f4ec170a08a1c76815639acbbda484fb2a"
     }
   }
